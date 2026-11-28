@@ -1,7 +1,9 @@
-A python exe mp3 player.
+A Python executable MP3 player. It can recognize and be selected as the default application for playing MP3 files.
+
 Pyinstaller command:
-#comand used in pyinstaller
+# Command used with PyInstaller
 pyinstaller --onedir --clean --windowed mp3z.py
-versions used: 
-#Python 3.12
-#Inno Setup Compiler 7.1.1
+
+Versions used:
+   Python 3.12
+   Inno Setup Compiler 7.1.1
