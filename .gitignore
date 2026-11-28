@@ -1,14 +1,19 @@
+# PyCharm
+.idea/
+
 # PyInstaller
 /build/
 /dist/
 
 # Python
-_pycache_/
+__pycache__/
 *.py[cod]
 
-# Virtual enviroments
+# Virtual environments
 venv/
- .venv/
+.venv/
+venv1/
+.venv1/
 
 # Arquivos temporários
 *.log
