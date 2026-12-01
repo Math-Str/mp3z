@@ -9,7 +9,17 @@ pygame.mixer.init()
 
 root = tk.Tk()
 root.title("MP3Z")
+root.iconbitmap("assets/favicon.ico")
 root.geometry("300x130")
+root.wm_attributes("-transparentcolor", "")
+frame = tk.Frame(
+    root,
+    bd=3,
+    relief="flat",
+    highlightthickness=8,
+    highlightbackground="black",
+    highlightcolor="black"
+)
 root.resizable(False, False)
 
 arquivo = sys.argv[1] if len(sys.argv) > 1 else None
