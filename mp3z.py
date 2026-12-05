@@ -11,14 +11,22 @@ root = tk.Tk()
 root.title("MP3Z")
 root.iconbitmap("assets/favicon.ico")
 root.geometry("340x95")
-root.wm_attributes("-transparentcolor", "")
+
+color = "#EAF6FF"
+root.configure(bg=color)
+
+style = ttk.Style()
+style.configure("TFrame", background=color)
+style.configure("TLabel", background=color)
+
 frame = tk.Frame(
     root,
     bd=3,
     relief="flat",
     highlightthickness=8,
     highlightbackground="black",
-    highlightcolor="black"
+    highlightcolor="black",
+    bg=color
 )
 frame.pack()
 root.resizable(False, False)
@@ -48,10 +56,10 @@ def parar():
     pygame.mixer.music.stop()
 
 #interface
-nome = ttk.Label(frame, text="Nenhuma música.", wraplength=280)
+nome = tk.Label(frame, text="Nenhuma música.", wraplength=280, bg=color)
 nome.pack(pady=12)
 
-botoes = ttk.Frame(frame)
+botoes = tk.Frame(frame, bg=color)
 botoes.pack()
 
 ttk.Button(botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
