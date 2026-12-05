@@ -48,10 +48,10 @@ def parar():
     pygame.mixer.music.stop()
 
 #interface
-nome = ttk.Label(root, text="Nenhuma música.", wraplength=280)
+nome = ttk.Label(frame, text="Nenhuma música.", wraplength=280)
 nome.pack(pady=12)
 
-botoes = ttk.Frame(root)
+botoes = ttk.Frame(frame)
 botoes.pack()
 
 ttk.Button(botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
