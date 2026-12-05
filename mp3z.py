@@ -15,10 +15,6 @@ root.geometry("340x95")
 color = "#EAF6FF"
 root.configure(bg=color)
 
-style = ttk.Style()
-style.configure("TFrame", background=color)
-style.configure("TLabel", background=color)
-
 frame = tk.Frame(
     root,
     bd=3,
@@ -29,6 +25,7 @@ frame = tk.Frame(
     bg=color
 )
 frame.pack()
+
 root.resizable(False, False)
 
 arquivo = sys.argv[1] if len(sys.argv) > 1 else None
@@ -56,10 +53,15 @@ def parar():
     pygame.mixer.music.stop()
 
 #interface
-nome = tk.Label(frame, text="Nenhuma música.", wraplength=280, bg=color)
+nome = tk.Label(
+    frame,
+    text="Nenhuma música.",
+    wraplength=280,
+    bg="#EAF6FF"
+)
 nome.pack(pady=12)
 
-botoes = tk.Frame(frame, bg=color)
+botoes = tk.Frame(frame, bg="#EAF6FF")
 botoes.pack()
 
 ttk.Button(botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
