@@ -10,7 +10,7 @@ pygame.mixer.init()
 root = tk.Tk()
 root.title("MP3Z")
 root.iconbitmap("assets/favicon.ico")
-root.geometry("300x130")
+root.geometry("340x95")
 root.wm_attributes("-transparentcolor", "")
 frame = tk.Frame(
     root,
