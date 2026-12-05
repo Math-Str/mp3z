@@ -2,7 +2,7 @@ A Python executable MP3 player. It can recognize and be selected as the default 
 
 Pyinstaller command:
 # Command used with PyInstaller
-pyinstaller --onedir --clean --windowed mp3z.py
+pyinstaller --onedir --clean --windowed --icon=assets/favicon.ico mp3z.py
 
 Versions used:
    Python 3.12
