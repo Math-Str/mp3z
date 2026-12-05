@@ -22,7 +22,10 @@ root = tk.Tk()
 root.title("MP3Z")
 
 if sys.platform == "win32":
-    root.iconbitmap(resource_path("assets/favicon.ico"))
+    try:
+        root.iconbitmap(resource_path("assets/favicon.ico"))
+    except tk.TclError:
+        pass
 
 root.geometry("340x95")
 
