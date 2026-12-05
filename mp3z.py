@@ -1,15 +1,29 @@
 #head
 import sys
+import os
+from pathlib import Path
 import pygame
 import tkinter as tk
 from tkinter import ttk
+
+#path
+def resource_path(relative_path):
+    if getattr(sys, 'frozen', False):
+        base_path = Path(sys._MEIPASS)
+    else:
+        base_path = Path(__file__).resolve().parent
+
+    return str(base_path / relative_path)
 
 #logic
 pygame.mixer.init()
 
 root = tk.Tk()
 root.title("MP3Z")
-root.iconbitmap("assets/favicon.ico")
+
+if sys.platform == "win32":
+    root.iconbitmap(resource_path("assets/favicon.ico"))
+
 root.geometry("340x95")
 
 color = "#B8DAFF"
