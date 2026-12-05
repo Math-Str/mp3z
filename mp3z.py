@@ -30,6 +30,12 @@ root.resizable(False, False)
 
 arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 
+#playlist
+fila = []
+indice = 0
+FIM_MUSICA = pygame.USEREVENT +1
+pygame.mixer.music.set_endevent(FIM_MUSICA)
+
 #functions
 def abrir():
     global arquivo
