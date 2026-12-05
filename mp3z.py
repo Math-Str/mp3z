@@ -12,7 +12,7 @@ root.title("MP3Z")
 root.iconbitmap("assets/favicon.ico")
 root.geometry("340x95")
 
-color = "#EAF6FF"
+color = "#B8DAFF"
 root.configure(bg=color)
 
 frame = tk.Frame(
@@ -57,11 +57,11 @@ nome = tk.Label(
     frame,
     text="Nenhuma música.",
     wraplength=280,
-    bg="#EAF6FF"
+    bg=color
 )
 nome.pack(pady=12)
 
-botoes = tk.Frame(frame, bg="#EAF6FF")
+botoes = tk.Frame(frame, bg=color)
 botoes.pack()
 
 ttk.Button(botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
