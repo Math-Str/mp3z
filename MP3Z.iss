@@ -1,5 +1,5 @@
 #define MyAppName "MP3Z"
-#define MyAppVersion "1.0"
+#define MyAppVersion "1.1"
 #define MyAppPublisher "MP3Z"
 #define MyAppExeName "mp3z.exe"
 
@@ -8,6 +8,8 @@ AppId={{A72F39C1-8B45-4C91-9D25-7F83B19A6240}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+
+SetupIconFile=assets\favicon.ico
 DefaultDirName={autopf}\MP3Z
 DefaultGroupName=MP3Z
 DisableProgramGroupPage=yes
@@ -29,8 +31,8 @@ Name: "desktopicon"; Description: "Criar atalho na Área de Trabalho"; GroupDesc
 Source: "dist\mp3z\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\MP3Z"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\MP3Z"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\MP3Z"; Filename: "{app}\mp3z.exe"; IconFilename: "{app}\mp3z.exe"
+Name: "{autodesktop}\MP3Z"; Filename: "{app}\mp3z.exe"; IconFilename: "{app}\mp3z.exe"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Abrir MP3Z"; Flags: postinstall nowait skipifsilent
