@@ -51,10 +51,15 @@ fila = []
 indice = 0
 
 #event
+tocando = False
+
 def verificar_eventos():
-    if not pygame.mixer.music.get_busy():
-        if fila and pygame.mixer.music.get_pos() == -1:
-            proxima()
+    global tocando
+
+    if tocando and not pygame.mixer.music.get_busy():
+        tocando = False
+        proxima()
+
     root.after(500, verificar_eventos)
 
 #functions
@@ -74,9 +79,12 @@ def abrir():
             tocar()
 
 def tocar():
+    global tocando
+
     if fila:
         pygame.mixer.music.load(fila[indice])
         pygame.mixer.music.play()
+        tocando = True
         nome.config(text=Path(fila[indice]).name)
 
 def proxima():
@@ -99,6 +107,9 @@ def pausar():
         pygame.mixer.music.unpause()
 
 def parar():
+    global tocando
+
+    tocando = False
     pygame.mixer.music.stop()
 
 #interface
