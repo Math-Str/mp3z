@@ -26,7 +26,7 @@ if sys.platform == "win32":
     except tk.TclError:
         pass
 
-root.geometry("340x95")
+root.geometry("510x90")
 
 color = "#B8DAFF"
 root.configure(bg=color)
@@ -136,10 +136,18 @@ nome.pack(pady=12)
 botoes = tk.Frame(frame, bg=color)
 botoes.pack()
 
-ttk.Button(botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
-ttk.Button(botoes, text="Play", command=tocar).pack(side="left", padx=3)
-ttk.Button(botoes, text="Pause", command=pausar).pack(side="left", padx=3)
-ttk.Button(botoes, text="Stop", command=parar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Play", command=tocar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Pause", command=pausar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Stop", command=parar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Proxima", command=proxima).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Anterior", command=anterior).pack(side="left", padx=3)
 
 #run
 if arquivo:
