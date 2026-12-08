@@ -51,19 +51,47 @@ fila = []
 indice = 0
 FIM_MUSICA = pygame.USEREVENT +1
 pygame.mixer.music.set_endevent(FIM_MUSICA)
+#event
+def verificar_eventos():
+    for evento in pygame.event.get():
+        if evento.type == FIM_MUSICA:
+            proxima()
+    root.after(100, verificar_eventos)
 
 #functions
 def abrir():
-    global arquivo
-    from tkinter.filedialog import askopenfilename
-    arquivo = askopenfilename(filetypes=[("MP3", "*.mp3")])
-    tocar()
+    global indice
+
+    from tkinter.filedialog import askopenfilenames
+
+    arquivos = askopenfilenames(
+        filetypes=[("MP3", "*.mp3")]
+    )
+    if arquivos:
+        fila.extend(arquivos)
+
+        if len(fila) == len(arquivos):
+            indice = 0
+            tocar()
 
 def tocar():
-    if arquivo:
-        pygame.mixer.music.load(arquivo)
+    if fila:
+        pygame.mixer.music.load(fila[indice])
         pygame.mixer.music.play()
-        nome.config(text=Path(arquivo).name)
+        nome.config(text=Path(fila[indice]).name)
+
+def proxima():
+    global indice
+
+    if fila:
+        indice = (indice + 1) % len(fila)
+        tocar()
+
+def anterior():
+    global indice
+    if fila:
+        indice = (indice - 1) % len(fila)
+        tocar
 
 def pausar():
     if pygame.mixer.music.get_busy():
@@ -95,4 +123,5 @@ ttk.Button(botoes, text="Stop", command=parar).pack(side="left", padx=3)
 if arquivo:
     tocar()
 
+verificar_eventos()
 root.mainloop()
