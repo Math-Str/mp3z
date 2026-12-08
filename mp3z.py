@@ -49,14 +49,13 @@ arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 #playlist
 fila = []
 indice = 0
-FIM_MUSICA = pygame.USEREVENT +1
-pygame.mixer.music.set_endevent(FIM_MUSICA)
+
 #event
 def verificar_eventos():
-    for evento in pygame.event.get():
-        if evento.type == FIM_MUSICA:
+    if not pygame.mixer.music.get_busy():
+        if fila and pygame.mixer.music.get_pos() == -1:
             proxima()
-    root.after(100, verificar_eventos)
+    root.after(500, verificar_eventos)
 
 #functions
 def abrir():
@@ -91,7 +90,7 @@ def anterior():
     global indice
     if fila:
         indice = (indice - 1) % len(fila)
-        tocar
+        tocar()
 
 def pausar():
     if pygame.mixer.music.get_busy():
