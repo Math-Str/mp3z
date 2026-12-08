@@ -50,13 +50,16 @@ arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 fila = []
 indice = 0
 
-#event
+#global
 tocando = False
+pausado = False
 
+#event
 def verificar_eventos():
     global tocando
 
-    if tocando and not pygame.mixer.music.get_busy():
+    if tocando and not pausado and not
+pygame.mixer.music.get_busy():
         tocando = False
         proxima()
 
@@ -79,12 +82,15 @@ def abrir():
             tocar()
 
 def tocar():
-    global tocando
+    global tocando, pausado
 
     if fila:
         pygame.mixer.music.load(fila[indice])
         pygame.mixer.music.play()
+
         tocando = True
+        pausado = False
+
         nome.config(text=Path(fila[indice]).name)
 
 def proxima():
@@ -101,16 +107,22 @@ def anterior():
         tocar()
 
 def pausar():
-    if pygame.mixer.music.get_busy():
+    global pausado
+
+    if tocando and not pausado:
         pygame.mixer.music.pause()
-    else:
+        pausado = True
+
+    elif pausado:
         pygame.mixer.music.unpause()
+        pausado = False
 
 def parar():
-    global tocando
+    global tocando, pausado
 
-    tocando = False
     pygame.mixer.music.stop()
+    tocando = False
+    pausado = False
 
 #interface
 nome = tk.Label(
