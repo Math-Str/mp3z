@@ -1,6 +1,5 @@
 #head
 import sys
-import os
 from pathlib import Path
 import pygame
 import tkinter as tk
@@ -64,7 +63,7 @@ def tocar():
     if arquivo:
         pygame.mixer.music.load(arquivo)
         pygame.mixer.music.play()
-        nome.config(text=arquivo.split("/")[-1])
+        nome.config(text=Path(arquivo).name)
 
 def pausar():
     if pygame.mixer.music.get_busy():
