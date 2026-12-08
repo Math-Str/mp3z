@@ -58,10 +58,10 @@ pausado = False
 def verificar_eventos():
     global tocando
 
-    if tocando and not pausado and not
-pygame.mixer.music.get_busy():
-        tocando = False
-        proxima()
+    if tocando and not pausado:
+        if not pygame.mixer.music.get_busy():
+            tocando = False
+            proxima()
 
     root.after(500, verificar_eventos)
 
