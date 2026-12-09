@@ -151,6 +151,7 @@ ttk.Button(
 
 #run
 if arquivo:
+    fila.append(arquivo)
     tocar()
 
 verificar_eventos()
