@@ -15,7 +15,11 @@ def resource_path(relative_path):
     return str(base_path / relative_path)
 
 #logic
-pygame.mixer.init()
+try:
+    pygame.mixer.init()
+except pygame.error as erro:
+    print(f"Erro ao inicializar o áudio: {erro}")
+    sys.exit(1)
 
 root = tk.Tk()
 root.title("MP3Z")
@@ -77,7 +81,7 @@ def abrir():
             ("WAV", "*.wav"),
             ("OGG", "*.ogg"),
             ("FLAC", "*.flac"),
-            ("ALL files", "*.")
+            ("ALL files", "*.*")
         ]
     )
     if arquivos:
@@ -91,8 +95,12 @@ def tocar():
     global tocando, pausado
 
     if fila:
-        pygame.mixer.music.load(fila[indice])
-        pygame.mixer.music.play()
+        try:
+            pygame.mixer.music.load(fila[indice])
+            pygame.mixer.music.play()
+
+        except (pygame.error, OSError) as erro:
+            print(f"Erro ao reproduzir faixa: {erro}")
 
         tocando = True
         pausado = False
@@ -157,8 +165,11 @@ ttk.Button(
 
 #run
 if arquivo:
-    fila.append(arquivo)
-    tocar()
+   if Path(arquivo).is_file():
+       fila.append(arquivo)
+       tocar()
+   else:
+       print("Arquivo não encontrado.")
 
 verificar_eventos()
 root.mainloop()
