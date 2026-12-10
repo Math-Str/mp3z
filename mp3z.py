@@ -72,7 +72,13 @@ def abrir():
     from tkinter.filedialog import askopenfilenames
 
     arquivos = askopenfilenames(
-        filetypes=[("MP3", "*.mp3")]
+        filetypes=[
+            ("MP3", "*.mp3"),
+            ("WAV", "*.wav"),
+            ("OGG", "*.ogg"),
+            ("FLAC", "*.flac"),
+            ("ALL files", "*.")
+        ]
     )
     if arquivos:
         fila.extend(arquivos)
