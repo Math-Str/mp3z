@@ -91,6 +91,9 @@ def abrir():
             indice = 0
             tocar()
 
+def volume(valor):
+    pygame.mixer.music.set_volume(float(valor))
+    
 def tocar():
     global tocando, pausado
 
