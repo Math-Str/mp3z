@@ -60,6 +60,10 @@ pausado = False
 
 #event
 def verificar_eventos():
+    """
+    
+    :return:
+    """
     global tocando
 
     if tocando and not pausado:
@@ -93,7 +97,7 @@ def abrir():
 
 def volume(valor):
     pygame.mixer.music.set_volume(float(valor))
-    
+
 def tocar():
     global tocando, pausado
 
