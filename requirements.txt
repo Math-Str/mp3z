@@ -1,17 +1,2 @@
-altgraph==0.17.5
-arcade==3.3.3
-attrs==26.1.0
-cffi==2.1.1
-packaging==26.4
-pefile==2024.8.26
-pillow==11.3.0
-pycparser==3.12
 pygame==2.6.1
-pyglet==2.1.19
 pyinstaller==6.22.3
-pyinstaller-hooks-contrib==2026.10
-pymunk==6.9.0
-pytiled_parser==2.2.9
-pywin32-ctypes==0.2.3
-setuptools==84.2.1
-typing_extensions==4.16.0
