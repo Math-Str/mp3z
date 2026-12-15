@@ -4,6 +4,8 @@ from pathlib import Path
 import pygame
 import tkinter as tk
 from tkinter import ttk
+#modules
+import state
 
 #path
 def resource_path(relative_path):
@@ -50,25 +52,17 @@ root.resizable(False, False)
 
 arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 
-#playlist
-fila = []
-indice = 0
-
-#global
-tocando = False
-pausado = False
-
 #event
 def verificar_eventos():
     """
-    
+
     :return:
     """
     global tocando
 
-    if tocando and not pausado:
+    if state.tocando and not state.pausado:
         if not pygame.mixer.music.get_busy():
-            tocando = False
+            state.tocando = False
             proxima()
 
     root.after(500, verificar_eventos)
@@ -89,9 +83,9 @@ def abrir():
         ]
     )
     if arquivos:
-        fila.extend(arquivos)
+        state.fila.extend(arquivos)
 
-        if len(fila) == len(arquivos):
+        if len(state.fila) == len(arquivos):
             indice = 0
             tocar()
 
@@ -101,9 +95,9 @@ def volume(valor):
 def tocar():
     global tocando, pausado
 
-    if fila:
+    if state.fila:
         try:
-            pygame.mixer.music.load(fila[indice])
+            pygame.mixer.music.load(state.fila[state.indice])
             pygame.mixer.music.play()
 
         except (pygame.error, OSError) as erro:
@@ -112,18 +106,18 @@ def tocar():
         tocando = True
         pausado = False
 
-        nome.config(text=Path(fila[indice]).name)
+        nome.config(text=Path(state.fila[indice]).name)
 
 def proxima():
     global indice
 
-    if fila:
+    if state.fila:
         indice = (indice + 1) % len(fila)
         tocar()
 
 def anterior():
     global indice
-    if fila:
+    if state.fila:
         indice = (indice - 1) % len(fila)
         tocar()
 
@@ -173,7 +167,7 @@ ttk.Button(
 #run
 if arquivo:
    if Path(arquivo).is_file():
-       fila.append(arquivo)
+       state.fila.append(arquivo)
        tocar()
    else:
        print("Arquivo não encontrado.")
