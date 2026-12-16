@@ -32,7 +32,7 @@ if sys.platform == "win32":
     except tk.TclError:
         pass
 
-root.geometry("510x90")
+root.geometry("510x105")
 
 color = "#B8DAFF"
 root.configure(bg=color)
@@ -152,9 +152,18 @@ ttk.Button(
     botoes, text="Anterior", command=anterior).pack(side="left", padx=3)
 
 #volume
-escala=ttk.Scale(
-    volume = volume
-).pack(side="left", padx=3)
+nivel_volume = tk.DoubleVar(value=0.7)
+
+escala = ttk.Scale(
+    frame,
+    from_=0,
+    to=1,
+    variable=nivel_volume,
+    command=volume
+)
+escala.pack(anchor="center", pady=5)
+
+pygame.mixer.music.set_volume(0.7)
 
 #run
 if arquivo:
