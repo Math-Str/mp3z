@@ -32,7 +32,7 @@ if sys.platform == "win32":
     except tk.TclError:
         pass
 
-root.geometry("510x105")
+root.geometry("510x128")
 
 color = "#B8DAFF"
 root.configure(bg=color)
@@ -159,9 +159,10 @@ escala = ttk.Scale(
     from_=0,
     to=1,
     variable=nivel_volume,
-    command=volume
+    command=volume,
+    length=228
 )
-escala.pack(anchor="center", pady=5)
+escala.pack(anchor="center", pady=(15, 5))
 
 pygame.mixer.music.set_volume(0.7)
 
