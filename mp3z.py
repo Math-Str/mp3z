@@ -151,6 +151,11 @@ ttk.Button(
 ttk.Button(
     botoes, text="Anterior", command=anterior).pack(side="left", padx=3)
 
+#volume
+escala=ttk.Scale(
+    volume = volume
+).pack(side="left", padx=3)
+
 #run
 if arquivo:
    if Path(arquivo).is_file():
