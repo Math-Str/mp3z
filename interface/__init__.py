@@ -1,2 +1,1 @@
-import interface
-#init file
+from .interface import *
