@@ -58,8 +58,6 @@ def verificar_eventos():
 
     :return:
     """
-    global tocando
-
     if state.tocando and not state.pausado:
         if not pygame.mixer.music.get_busy():
             state.tocando = False
@@ -69,8 +67,6 @@ def verificar_eventos():
 
 #functions
 def abrir():
-    global indice
-
     from tkinter.filedialog import askopenfilenames
 
     arquivos = askopenfilenames(
@@ -86,15 +82,13 @@ def abrir():
         state.fila.extend(arquivos)
 
         if len(state.fila) == len(arquivos):
-            indice = 0
+            state.indice = 0
             tocar()
 
 def volume(valor):
     pygame.mixer.music.set_volume(float(valor))
 
 def tocar():
-    global tocando, pausado
-
     if state.fila:
         try:
             pygame.mixer.music.load(state.fila[state.indice])
@@ -102,42 +96,35 @@ def tocar():
 
         except (pygame.error, OSError) as erro:
             print(f"Erro ao reproduzir faixa: {erro}")
+            return
+        state.tocando = True
+        state.pausado = False
 
-        tocando = True
-        pausado = False
-
-        nome.config(text=Path(state.fila[indice]).name)
+        nome.config(text=Path(state.fila[state.indice]).name)
 
 def proxima():
-    global indice
-
     if state.fila:
-        indice = (indice + 1) % len(fila)
+        state.indice = (state.indice + 1) % len(state.fila)
         tocar()
 
 def anterior():
-    global indice
     if state.fila:
-        indice = (indice - 1) % len(fila)
+        state.indice = (state.indice - 1) % len(state.fila)
         tocar()
 
 def pausar():
-    global pausado
-
-    if tocando and not pausado:
+    if state.tocando and not state.pausado:
         pygame.mixer.music.pause()
-        pausado = True
+        state.pausado = True
 
-    elif pausado:
+    elif state.pausado:
         pygame.mixer.music.unpause()
-        pausado = False
+        state.pausado = False
 
 def parar():
-    global tocando, pausado
-
     pygame.mixer.music.stop()
-    tocando = False
-    pausado = False
+    state.tocando = False
+    state.pausado = False
 
 #interface
 nome = tk.Label(
