@@ -1,2 +1,1 @@
-import functions
-#init file
+from .functions import *
