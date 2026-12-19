@@ -11,8 +11,11 @@ import state
 def resource_path(relative_path, *, must_exist=False):
     if getattr(sys, 'frozen', False):
         base = getattr(sys, "_MEIPASS", None)
-        base_path = Path(base) if base else:
-Path(sys.executable).resolve().parent else:
+        if base:
+            base_path = Path(base)
+        else:
+            base_path = Path(sys.executable).resolve().parent
+    else:
         base_path = Path(__file__).resolve().parent
 
     caminho = base_path / relative_path
@@ -35,9 +38,9 @@ root.title("MP3Z")
 if sys.platform == "win32":
     try:
         root.iconbitmap(resource_path("assets/favicon.ico"))
-    except (tk.TclErroe, OSError):
+    except (tk.TclError, OSError):
         if not getattr(sys, "frozen", False):
-            print("Aviso: favicon.ico não econtrado.")
+            print("Aviso: favicon.ico não encontrado.")
 
 root.geometry("510x128")
 
@@ -62,8 +65,7 @@ arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 #event
 def verificar_eventos():
     """
-
-    :return:
+    Verify the state of the reproduction, and a return a false if not tocando.
     """
     if state.tocando and not state.pausado:
         if not pygame.mixer.music.get_busy():
