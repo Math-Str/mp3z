@@ -8,13 +8,18 @@ from tkinter import ttk
 import state
 
 #path
-def resource_path(relative_path):
+def resource_path(relative_path, *, must_exist=False):
     if getattr(sys, 'frozen', False):
-        base_path = Path(sys._MEIPASS)
-    else:
+        base = getattr(sys, "_MEIPASS", None)
+        base_path = Path(base) if base else:
+Path(sys.executable).resolve().parent else:
         base_path = Path(__file__).resolve().parent
 
-    return str(base_path / relative_path)
+    caminho = base_path / relative_path
+    if must_exist and not caminho.is_file():
+        raise FileNotFoundError(caminho)
+    return str(caminho)
+
 
 #logic
 try:
@@ -26,11 +31,13 @@ except pygame.error as erro:
 root = tk.Tk()
 root.title("MP3Z")
 
+#icon use
 if sys.platform == "win32":
     try:
         root.iconbitmap(resource_path("assets/favicon.ico"))
-    except tk.TclError:
-        pass
+    except (tk.TclErroe, OSError):
+        if not getattr(sys, "frozen", False):
+            print("Aviso: favicon.ico não econtrado.")
 
 root.geometry("510x128")
 
