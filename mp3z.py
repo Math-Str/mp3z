@@ -65,7 +65,8 @@ arquivo = sys.argv[1] if len(sys.argv) > 1 else None
 #event
 def verificar_eventos():
     """
-    Verify the state of the reproduction, and a return a false if not tocando.
+    Polls whether the current track has finished and advances to the next one.
+    Reschedules itself every 500 ms via root.after. Returns None.
     """
     if state.tocando and not state.pausado:
         if not pygame.mixer.music.get_busy():
