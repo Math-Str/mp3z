@@ -5,15 +5,17 @@ from pathlib import Path
 #path
 def resource_path(relative_path, *, must_exist=False):
     if getattr(sys, 'frozen', False):
-        base = getattr(sys, "_MEIPASS", None)
-        if base:
-            base_path = Path(base)
-        else:
-            base_path = Path(sys.executable).resolve().parent
+        bases = [Path(getattr(sys, "_MEIPASS", ".")),
+Path(sys.executable).resolve().parent]
     else:
-        base_path = Path(__file__).resolve().parent
+        bases = [Path(__file__).resolve().parent,
+Path(__file__).resolve().parent.parent]
 
-    caminho = base_path / relative_path
-    if must_exist and not caminho.isfile():
-        raise FileNotFoundError(caminho)
-    return str(caminho)
+    for base in bases:
+        caminho =  base / relative_path
+        if caminho.is_file():
+            return str(caminho)
+
+    if must_exist:
+        raise FileNotFoundError(relative_path)
+    return str(bases[0] / relative_path)
