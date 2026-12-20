@@ -1,11 +1,6 @@
 #head
 import sys
 from pathlib import Path
-import pygame
-import tkinter as tk
-from tkinter import ttk
-#modules
-import state
 
 #path
 def resource_path(relative_path, *, must_exist=False):
