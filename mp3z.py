@@ -21,11 +21,12 @@ root.title("MP3Z")
 #icon use
 if sys.platform == "win32":
     try:
-        root.iconbitmap(resource_path("assets/favicon.ico"))
+        root.iconbitmap(resources.resource_path("assets/favicon.ico"))
     except (tk.TclError, OSError):
         if not getattr(sys, "frozen", False):
             print("Aviso: favicon.ico não encontrado.")
 
+#window and frame configuration
 root.geometry("510x128")
 
 color = "#B8DAFF"
@@ -131,3 +132,42 @@ nome.pack(pady=12)
 
 botoes = tk.Frame(frame, bg=color)
 botoes.pack()
+
+ttk.Button(
+    botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Play", command=tocar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Pause", command=pausar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Stop", command=parar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Proxima", command=proxima).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Anterior", command=anterior).pack(side="left", padx=3)
+
+#volume
+nivel_volume = tk.DoubleVar(value=0.7)
+
+escala = ttk.Scale(
+    frame,
+    from_=0,
+    to=1,
+    variable=nivel_volume,
+    command=volume,
+    length=228
+)
+escala.pack(anchor="center", pady=(15, 5))
+
+pygame.mixer.music.set_volume(0.7)
+
+#run
+if arquivo:
+   if Path(arquivo).is_file():
+       state.fila.append(arquivo)
+       tocar()
+   else:
+       print("Arquivo não encontrado.")
+
+verificar_eventos()
+root.mainloop()
