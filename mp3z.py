@@ -159,6 +159,25 @@ escala = ttk.Scale(
 )
 escala.pack(anchor="center", pady=(15, 5))
 
+def rolar_volume(event):
+    PASSO = 0.05
+
+    if event.num == 4:      #linux
+        delta = PASSO
+    elif event.num == 5:    #linux
+        delta = -PASSO
+    else:                   #windows / macOS
+        delta = PASSO * (event.delta / 120)
+
+    novo = min(1.0, max(0.0, nivel_volume.get() + delta))
+    nivel_volume.set(novo)
+    volume(novo)
+    return "break"          #break the event
+
+escala.bind("<MouseWheel>", rolar_volume)
+escala.bind("<Button-4>", rolar_volume)
+escala.bind("<Button-5>", rolar_volume)
+
 pygame.mixer.music.set_volume(0.7)
 
 #run
