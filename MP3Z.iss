@@ -1,5 +1,5 @@
 #define MyAppName "MP3Z"
-#define MyAppVersion "1.1"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "MP3Z"
 #define MyAppExeName "mp3z.exe"
 
@@ -18,7 +18,7 @@ OutputBaseFilename=MP3Z-Setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=lowest
+PrivilegesRequired=admin
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]
