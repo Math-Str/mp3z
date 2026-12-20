@@ -21,10 +21,10 @@ root.title("MP3Z")
 #icon use
 if sys.platform == "win32":
     try:
-        root.iconbitmap(resources.resource_path("assets/favicon.ico"))
-    except (tk.TclError, OSError):
-        if not getattr(sys, "frozen", False):
-            print("Aviso: favicon.ico não encontrado.")
+        root.iconbitmap(resources.resource_path("assets/favicon.ico",
+must_exist=True))
+    except (tk.TclError, OSError)as e:
+        print(f"Aviso: favicon.ico não carregado({e}).")
 
 #window and frame configuration
 root.geometry("510x128")
