@@ -53,12 +53,16 @@ def verificar_eventos():
     Polls whether the current track has finished and advances to the next one.
     Reschedules itself every 500 ms via root.after. Returns None.
     """
-    if state.tocando and not state.pausado:
-        if not pygame.mixer.music.get_busy():
-            state.tocando = False
-            proxima()
-
-    root.after(500, verificar_eventos)
+    try:
+        if state.tocando and not state.pausado:
+            if not pygame.mixer.music.get_busy():
+                state.tocando = False
+                proxima()
+    except Exception as erro:
+        print(f"Erro no monitor de faixa: {erro}")
+        state.tocando = False
+    finally:
+        root.after(500, verificar_eventos)
 
 #functions
 def abrir():
@@ -81,21 +85,61 @@ def abrir():
             tocar()
 
 def volume(valor):
-    pygame.mixer.music.set_volume(float(valor))
+    try:
+        pygame.mixer.music.set_volume(float(valor))
+    except Exception as erro:
+        print(f"Erro ao ajustar volume: {erro}")
 
-def tocar():
-    if state.fila:
+def _clean_player():
+    """
+    Clean the mixer before loading another track.
+    """
+    for fn in (pygame.mixer.music.stop,
+               getattr(pygame.mixer.music,"unload", None)):
+        if fn is None:
+            continue
         try:
-            pygame.mixer.music.load(state.fila[state.indice])
-            pygame.mixer.music.play()
+            fn()
+        except Exception:
+            pass
+    state.tocando = False
+    state.pausado = False
 
-        except (pygame.error, OSError) as erro:
-            print(f"Erro ao reproduzir faixa: {erro}")
-            return
-        state.tocando = True
-        state.pausado = False
+def tocar(times=0):
+    if not state.fila:
+        state.tocando = False
+        nome.config(text="Nenhuma música.")
+        return
 
-        nome.config(text=Path(state.fila[state.indice]).name)
+    #security lock
+    if times >= len(state.fila):
+        state.tocando = False
+        nome.config(text="Nenhuma faixa reproduzível.")
+        print("Nenhuma faixa reproduzível na fila.")
+        return
+
+    state.indice %= len(state.fila)
+    caminho = state.fila[state.indice]
+    _clean_player()
+
+    try:
+        if not Path(caminho).is_file():
+            raise OSError("Arquivo não encontrado")
+        pygame.mixer.music.load(caminho)
+        pygame.mixer.music.play()
+    except Exception as erro:       # pygame.error, OSError,
+        #VelueError, ...
+
+        print(f"Erro ao reproduzir '{caminho}': {erro}")
+        state.indice = (state.indice + 1) % len(state.fila)
+        #dont let the pile get out of hand
+        root.after(0, lambda t=times + 1: tocar(t))
+        return
+
+    state.tocando = True
+    state.pausado = False
+
+    nome.config(text=Path(caminho).name)
 
 def proxima():
     if state.fila:
