@@ -1,4 +1,4 @@
-head
+#head
 import sys
 from pathlib import Path
 import pygame
@@ -94,21 +94,21 @@ def _clean_player():
     """
     Clean the mixer before loading another track.
     """
-    for fn in (pygame.mixer.music.stop, getattr(pygame.mixer.music,
-                                                "unload, None")):
+    for fn in (pygame.mixer.music.stop,
+               getattr(pygame.mixer.music,"unload", None)):
         if fn is None:
             continue
         try:
             fn()
         except Exception:
             pass
-        state.tocando = False
-        state.pausado = False
+    state.tocando = False
+    state.pausado = False
 
 def tocar(times=0):
     if not state.fila:
         state.tocando = False
-        nome.config("Nenhuma música.")
+        nome.config(text="Nenhuma música.")
         return
 
     #security lock
@@ -136,10 +136,10 @@ def tocar(times=0):
         root.after(0, lambda t=times + 1: tocar(t))
         return
 
-        state.tocando = True
-        state.pausado = False
+    state.tocando = True
+    state.pausado = False
 
-        nome.config(text=Path(caminho).name)
+    nome.config(text=Path(caminho).name)
 
 def proxima():
     if state.fila:
