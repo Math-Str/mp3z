@@ -7,6 +7,7 @@ from tkinter import ttk
 #modules
 import state
 import resources
+import functions
 
 #logic
 try:
@@ -57,113 +58,12 @@ def verificar_eventos():
         if state.tocando and not state.pausado:
             if not pygame.mixer.music.get_busy():
                 state.tocando = False
-                proxima()
+                functions.proxima()
     except Exception as erro:
         print(f"Erro no monitor de faixa: {erro}")
         state.tocando = False
     finally:
         root.after(500, verificar_eventos)
-
-#functions
-def abrir():
-    from tkinter.filedialog import askopenfilenames
-
-    arquivos = askopenfilenames(
-        filetypes=[
-            ("MP3", "*.mp3"),
-            ("WAV", "*.wav"),
-            ("OGG", "*.ogg"),
-            ("FLAC", "*.flac"),
-            ("ALL files", "*.*")
-        ]
-    )
-    if arquivos:
-        state.fila.extend(arquivos)
-
-        if len(state.fila) == len(arquivos):
-            state.indice = 0
-            tocar()
-
-def volume(valor):
-    try:
-        pygame.mixer.music.set_volume(float(valor))
-    except Exception as erro:
-        print(f"Erro ao ajustar volume: {erro}")
-
-def _clean_player():
-    """
-    Clean the mixer before loading another track.
-    """
-    for fn in (pygame.mixer.music.stop,
-               getattr(pygame.mixer.music,"unload", None)):
-        if fn is None:
-            continue
-        try:
-            fn()
-        except Exception:
-            pass
-    state.tocando = False
-    state.pausado = False
-
-def tocar(times=0):
-    if not state.fila:
-        state.tocando = False
-        nome.config(text="Nenhuma música.")
-        return
-
-    #security lock
-    if times >= len(state.fila):
-        state.tocando = False
-        nome.config(text="Nenhuma faixa reproduzível.")
-        print("Nenhuma faixa reproduzível na fila.")
-        return
-
-    state.indice %= len(state.fila)
-    caminho = state.fila[state.indice]
-    _clean_player()
-
-    try:
-        if not Path(caminho).is_file():
-            raise OSError("Arquivo não encontrado")
-        pygame.mixer.music.load(caminho)
-        pygame.mixer.music.play()
-    except Exception as erro:       # pygame.error, OSError,
-        #ValueError, ...
-
-        print(f"Erro ao reproduzir '{caminho}': {erro}")
-        state.indice = (state.indice + 1) % len(state.fila)
-        #dont let the pile get out of hand
-        root.after(0, lambda t=times + 1: tocar(t))
-        return
-
-    state.tocando = True
-    state.pausado = False
-
-    nome.config(text=Path(caminho).name)
-
-def proxima():
-    if state.fila:
-        state.indice = (state.indice + 1) % len(state.fila)
-        tocar()
-
-def anterior():
-    if state.fila:
-        state.indice = (state.indice - 1) % len(state.fila)
-        tocar()
-
-def pausar():
-    if state.tocando and not state.pausado:
-        pygame.mixer.music.pause()
-        state.pausado = True
-
-    elif state.pausado:
-        pygame.mixer.music.unpause()
-        state.pausado = False
-
-def parar():
-    pygame.mixer.music.stop()
-    state.tocando = False
-    state.pausado = False
 
 #interface
 nome = tk.Label(
@@ -178,17 +78,17 @@ botoes = tk.Frame(frame, bg=color)
 botoes.pack()
 
 ttk.Button(
-    botoes, text="Abrir", command=abrir).pack(side="left", padx=3)
+    botoes, text="Abrir", command=functions.abrir).pack(side="left", padx=3)
 ttk.Button(
-    botoes, text="Play", command=tocar).pack(side="left", padx=3)
+    botoes, text="Play", command=functions.tocar).pack(side="left", padx=3)
 ttk.Button(
-    botoes, text="Pause", command=pausar).pack(side="left", padx=3)
+    botoes, text="Pause", command=functions.pausar).pack(side="left", padx=3)
 ttk.Button(
-    botoes, text="Stop", command=parar).pack(side="left", padx=3)
+    botoes, text="Stop", command=functions.parar).pack(side="left", padx=3)
 ttk.Button(
-    botoes, text="Proxima", command=proxima).pack(side="left", padx=3)
+    botoes, text="Proxima", command=functions.proxima).pack(side="left", padx=3)
 ttk.Button(
-    botoes, text="Anterior", command=anterior).pack(side="left", padx=3)
+    botoes, text="Anterior", command=functions.anterior).pack(side="left", padx=3)
 
 #volume
 nivel_volume = tk.DoubleVar(value=0.7)
@@ -198,7 +98,7 @@ escala = ttk.Scale(
     from_=0,
     to=1,
     variable=nivel_volume,
-    command=volume,
+    command=functions.volume,
     length=228
 )
 escala.pack(anchor="center", pady=(15, 5))
@@ -215,7 +115,7 @@ def rolar_volume(event):
 
     novo = min(1.0, max(0.0, nivel_volume.get() + delta))
     nivel_volume.set(novo)
-    volume(novo)
+    functions.volume(novo)
     return "break"          #break the event
 
 escala.bind("<MouseWheel>", rolar_volume)
@@ -228,7 +128,7 @@ pygame.mixer.music.set_volume(0.7)
 if arquivo:
    if Path(arquivo).is_file():
        state.fila.append(arquivo)
-       tocar()
+       functions.tocar()
    else:
        print("Arquivo não encontrado.")
 
