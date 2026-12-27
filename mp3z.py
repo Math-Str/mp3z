@@ -128,7 +128,7 @@ def tocar(times=0):
         pygame.mixer.music.load(caminho)
         pygame.mixer.music.play()
     except Exception as erro:       # pygame.error, OSError,
-        #VelueError, ...
+        #ValueError, ...
 
         print(f"Erro ao reproduzir '{caminho}': {erro}")
         state.indice = (state.indice + 1) % len(state.fila)
