@@ -10,13 +10,6 @@ import resources
 import functions
 import gui
 
-#logic
-try:
-    pygame.mixer.init()
-except pygame.error as erro:
-    print(f"Erro ao inicializar o áudio: {erro}")
-    sys.exit(1)
-
 #icon use
 if sys.platform == "win32":
     try:
@@ -51,4 +44,3 @@ if gui.arquivo:
        print("Arquivo não encontrado.")
 
 verificar_eventos()
-gui.root.mainloop()
