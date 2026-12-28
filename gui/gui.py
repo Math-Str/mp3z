@@ -1,0 +1,91 @@
+import sys
+import pygame
+import tkinter as tk
+from tkinter import ttk
+#modules
+import functions
+
+#mixer
+
+root = tk.Tk()
+root.title("MP3Z")
+
+#window and frame configuration
+root.geometry("510x128")
+
+color = "#B8DAFF"
+root.configure(bg=color)
+
+frame = tk.Frame(
+    root,
+    bd=3,
+    relief="flat",
+    highlightthickness=8,
+    highlightbackground="black",
+    highlightcolor="black",
+    bg=color
+)
+frame.pack()
+
+root.resizable(False, False)
+
+arquivo = sys.argv[1] if len(sys.argv) > 1 else None
+
+#gui
+nome = tk.Label(
+    frame,
+    text="Nenhuma música.",
+    wraplength=280,
+    bg=color
+)
+nome.pack(pady=12)
+
+botoes = tk.Frame(frame, bg=color)
+botoes.pack()
+
+ttk.Button(
+    botoes, text="Abrir", command=functions.abrir).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Play", command=functions.tocar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Pause", command=functions.pausar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Stop", command=functions.parar).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Proxima", command=functions.proxima).pack(side="left", padx=3)
+ttk.Button(
+    botoes, text="Anterior", command=functions.anterior).pack(side="left", padx=3)
+
+#volume
+nivel_volume = tk.DoubleVar(value=0.7)
+
+escala = ttk.Scale(
+    frame,
+    from_=0,
+    to=1,
+    variable=nivel_volume,
+    command=functions.volume,
+    length=228
+)
+escala.pack(anchor="center", pady=(15,5))
+
+def rolar_volume(event):
+    PASSO = 0.05
+
+    if event.num == 4:      #linux
+        delta = PASSO
+    elif event.num == 5:    #linux
+        delta = -PASSO
+    else:                   #windows / macOS
+        delta = PASSO * (event.delta / 120)
+
+    novo = min(1.0, max(0.0, nivel_volume.get() + delta))
+    nivel_volume.set(novo)
+    functions.volume(novo)
+    return "break"          #break the event
+
+escala.bind("<MouseWheel>", rolar_volume)
+escala.bind("<Button-4>", rolar_volume)
+escala.bind("<Button-5>", rolar_volume)
+
+pygame.mixer.music.set_volume(0.7)
