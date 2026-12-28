@@ -44,3 +44,4 @@ if gui.arquivo:
        print("Arquivo não encontrado.")
 
 verificar_eventos()
+gui.root.mainloop()
