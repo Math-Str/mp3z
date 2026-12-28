@@ -7,9 +7,7 @@ from tkinter import ttk
 #modules
 import state
 import resources
-#band-aid solution
-from mp3z import root , nome
-
+import gui
 #function
 def abrir():
     from tkinter.filedialog import askopenfilenames
