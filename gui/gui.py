@@ -96,5 +96,3 @@ escala.bind("<Button-4>", rolar_volume)
 escala.bind("<Button-5>", rolar_volume)
 
 pygame.mixer.music.set_volume(0.7)
-
-root.mainloop()
