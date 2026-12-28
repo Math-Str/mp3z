@@ -6,7 +6,14 @@ from tkinter import ttk
 import functions
 
 #mixer
+#logic
+try:
+    pygame.mixer.init()
+except pygame.error as erro:
+    print(f"Erro ao inicializar o áudio: {erro}")
+    sys.exit(1)
 
+#root
 root = tk.Tk()
 root.title("MP3Z")
 
@@ -89,3 +96,5 @@ escala.bind("<Button-4>", rolar_volume)
 escala.bind("<Button-5>", rolar_volume)
 
 pygame.mixer.music.set_volume(0.7)
+
+root.mainloop()
