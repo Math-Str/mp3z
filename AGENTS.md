@@ -1,5 +1,8 @@
 Instructions:
 
+read the "AGENTS.md files"
+
+
 #Directory Scope
 
 
