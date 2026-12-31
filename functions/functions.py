@@ -1,13 +1,9 @@
 #head
-import sys
 from pathlib import Path
 import pygame
-import tkinter as tk
-from tkinter import ttk
 #modules
 import state
-import resources
-import gui
+
 #function
 def abrir():
     from tkinter.filedialog import askopenfilenames
@@ -50,15 +46,16 @@ def _clean_player():
     state.pausado = False
 
 def tocar(times=0):
+    import gui
     if not state.fila:
         state.tocando = False
-        nome.config(text="Nenhuma música.")
+        gui.nome.config(text="Nenhuma música.")
         return
 
     #security lock
     if times >= len(state.fila):
         state.tocando = False
-        nome.config(text="Nenhuma faixa reproduzível.")
+        gui.nome.config(text="Nenhuma faixa reproduzível.")
         print("Nenhuma faixa reproduzível na fila.")
         return
 
@@ -79,13 +76,13 @@ def tocar(times=0):
 
 #do not let the pile get out of hand
 
-        root.after(0, lambda t=times + 1: tocar(t))
+        gui.root.after(0, lambda t=times + 1: tocar(t))
         return
 
     state.tocando = True
     state.pausado = False
 
-    nome.config(text=Path(caminho).nome)
+    gui.nome.config(text=Path(caminho).name)
 
 def proxima():
     if state.fila:

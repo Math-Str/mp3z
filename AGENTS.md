@@ -3,9 +3,8 @@ Instructions:
 #Directory Scope
 
 
-  The /functions directory is out of scope.
-  
-  The /interface directory is out of scope.
+  Read all the "AGENTS.md files"
+
   
 #Code Guidelines
 
