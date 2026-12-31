@@ -20,7 +20,7 @@ SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\{#MyAppExeName}
-LicenseFile=licenses\LICENSE-GPL-3.0.txt
+LicenseFile=InfoBeforeFile=licenses\README.md
 
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
