@@ -17,3 +17,8 @@ Instructions:
 
 
   Refer to README.md for program documentation and instructions.
+
+
+#licenses
+
+  Refer to README.md in https://github.com/Math-Str/mp3z/tree/e28273cb2402996e3f840d31b8b920b7bcd56c60/licenses
