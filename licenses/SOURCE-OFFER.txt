@@ -1,7 +1,7 @@
-MeuProjeto — oferta de código-fonte correspondente
+MP3Z — oferta de código-fonte correspondente
 =====================================================
 
-MeuProjeto 1.0 é software livre licenciado sob a GNU General Public
+MP3Z 1.2.0 é software livre licenciado sob a GNU General Public
 License, versão 3 (GPL-3.0). O texto integral da licença está no arquivo
 LICENSE-GPL-3.0.txt, nesta mesma pasta.
 
@@ -10,9 +10,9 @@ arquivos de construção (PyInstaller e Inno Setup), os scripts de build e os
 arquivos de origem necessários para produzir o executável — está disponível
 em:
 
-    https://github.com/USUARIO/REPO
-
+    https://github.com/Math-Str/mp3z
+    
 A oferta permanece válida por, no mínimo, três anos a partir da data de
 distribuição desta cópia, conforme a seção 6 da GPL-3.0.
 
-Copyright (C) 2026 Seu Nome
+Copyright (C) 2026 Math
