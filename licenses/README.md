@@ -1,4 +1,4 @@
-# Licenças de terceiros — MeuProjeto
+# Licenças de terceiros — MP3Z
 
 Este diretório reúne os textos completos das licenças de todos os
 componentes de terceiros embutidos no executável (PyInstaller) e no
@@ -16,10 +16,10 @@ indicada abaixo e está registrado em `MANIFEST.sha256`.
 
 | Arquivo | Componente | Licença | Origem |
 |---|---|---|---|
-| `LICENSE-GPL-3.0.txt` | @@PROJETO@@ (este projeto) | GPL-3.0 | https://www.gnu.org/licenses/gpl-3.0.txt |
+| `LICENSE-GPL-3.0.txt` | @@PROJETO@@ (MP3Z) | GPL-3.0 | https://www.gnu.org/licenses/gpl-3.0.txt |
 | `LICENSE-Inno-Setup.txt` | Inno Setup @@INNOVER@@ | Inno Setup License | https://raw.githubusercontent.com/jrsoftware/issrc/main/license.txt |
-| `LICENSE-LGPL-2.1.txt` | pygame @@PGVER@@ | LGPL-2.1 | https://www.pygame.org/docs/LGPL.txt |
-| `LICENSE-PyInstaller.txt` | PyInstaller @@PIVER@@ | GPL-2.0-or-later + Bootloader Exception (Apache-2.0/MIT em partes) | C:\Users\admin\PycharmProjects\PythonProject1\.venv\Lib\site-packages\pyinstaller-6.22.3.dist-info\licenses\COPYING.txt |
+| `LICENSE-LGPL-2.1.txt` | pygame @@PGVER@@ | 2.6.1 | LGPL-2.1 | https://www.pygame.org/docs/LGPL.txt |
+| `LICENSE-PyInstaller.txt` | PyInstaller @@PIVER@@ | 6.22.3 | GPL-2.0-or-later + Bootloader Exception (Apache-2.0/MIT em partes) | C:\Users\admin\PycharmProjects\PythonProject1\.venv\Lib\site-packages\pyinstaller-6.22.3.dist-info\licenses\COPYING.txt |
 | `LICENSE-Python-3.12.txt` | Python @@PYVER@@ (runtime + stdlib) | PSF License v2 + licenças de terceiros | C:\Users\admin\AppData\Local\Programs\Python\Python312\LICENSE.txt |
 | `LICENSE-Tcl-Tk.txt` | Tcl e Tk (DLLs e dados do tkinter) | Tcl/Tk license (BSD-like) | https://raw.githubusercontent.com/tcltk/tcl/main/license.terms + C:\Users\admin\AppData\Local\Programs\Python\Python312\tcl\tk8.6\license.terms |
 | `pygame-deps/LICENSE.FLAC.txt` | biblioteca nativa do wheel do pygame — `LICENSE.FLAC.txt` | ver o próprio arquivo | https://raw.githubusercontent.com/pygame/pygame/2.6.1/docs/licenses/LICENSE.FLAC.txt |
@@ -114,8 +114,8 @@ LicenseFile=licenses\LICENSE-GPL-3.0.txt
 ## Diálogo "Sobre" (exemplo)
 
 ```
-MeuProjeto 1.0 — © 2026 Seu Nome
-Licenciado sob GNU GPL v3. Código-fonte: https://github.com/USUARIO/REPO
+MP3Z 1.2.0 — © 2026 Math
+Licenciado sob GNU GPL v3. Código-fonte: https://github.com/Math-Str/mp3z
 Componentes de terceiros: Python 3.12 (PSF License), pygame @@PYGAME_VERSION@@
 (LGPL-2.1), Tcl/Tk, PyInstaller (GPL-2.0 + Bootloader Exception) e
 Inno Setup. Licenças completas na pasta licenses\.
