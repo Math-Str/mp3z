@@ -1,0 +1,18 @@
+MeuProjeto — oferta de código-fonte correspondente
+=====================================================
+
+MeuProjeto 1.0 é software livre licenciado sob a GNU General Public
+License, versão 3 (GPL-3.0). O texto integral da licença está no arquivo
+LICENSE-GPL-3.0.txt, nesta mesma pasta.
+
+O código-fonte correspondente a esta versão — o código do programa, os
+arquivos de construção (PyInstaller e Inno Setup), os scripts de build e os
+arquivos de origem necessários para produzir o executável — está disponível
+em:
+
+    https://github.com/USUARIO/REPO
+
+A oferta permanece válida por, no mínimo, três anos a partir da data de
+distribuição desta cópia, conforme a seção 6 da GPL-3.0.
+
+Copyright (C) 2026 Seu Nome
