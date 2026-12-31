@@ -2,7 +2,7 @@
 
 Este diretório reúne os textos completos das licenças de todos os
 componentes de terceiros embutidos no executável (PyInstaller) e no
-instalador (Inno Setup) de MeuProjeto 1.0, projeto distribuído
+instalador (Inno Setup) de MP3 1.2.0, projeto distribuído
 sob GPL-3.0.
 
 Gerado por `coletar_licencas.py`. Para refazer:
