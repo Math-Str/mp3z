@@ -5,7 +5,6 @@ from tkinter import ttk
 #modules
 import functions
 
-#mixer
 #logic
 try:
     pygame.mixer.init()
