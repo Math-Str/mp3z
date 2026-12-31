@@ -18,8 +18,9 @@ OutputBaseFilename=MP3Z-Setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=admin
+PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\{#MyAppExeName}
+LicenseFile=InfoBeforeFile=licenses\README.md
 
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
@@ -29,6 +30,8 @@ Name: "desktopicon"; Description: "Criar atalho na Área de Trabalho"; GroupDesc
 
 [Files]
 Source: "dist\mp3z\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "licenses\*"; DestDir: "{app}\licenses"; Flags: recursesubdirs ignoreversion
+
 
 [Icons]
 Name: "{autoprograms}\MP3Z"; Filename: "{app}\mp3z.exe"; IconFilename: "{app}\mp3z.exe"
