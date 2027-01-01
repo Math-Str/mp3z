@@ -5,17 +5,8 @@ import pygame
 import tkinter as tk
 #modules
 import state
-import resources
 import functions
 import gui
-
-#icon use
-if sys.platform == "win32":
-    try:
-        gui.root.iconbitmap(resources.resource_path("assets/favicon.ico",
-must_exist=True))
-    except (tk.TclError, OSError)as e:
-        print(f"Aviso: favicon.ico não carregado({e}).")
 
 #event
 def verificar_eventos():
