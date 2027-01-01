@@ -2,7 +2,6 @@
 import sys
 from pathlib import Path
 import pygame
-import tkinter as tk
 #modules
 import state
 import functions
