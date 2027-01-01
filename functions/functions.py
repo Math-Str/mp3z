@@ -107,3 +107,22 @@ def parar():
     pygame.mixer.music.stop()
     state.tocando = False
     state.tocando = False
+
+#event
+
+def verificar_eventos():
+    """
+    Polls whether the current track has finished and advances to the next one.
+    Reschedules itself every 500 ms via gui.root.after. Returns none.
+    """
+    import gui
+    try:
+        if state.tocando and not state.pausado:
+            if not pygame.mixer.music.get_busy():
+                state.tocando = False
+                proxima()
+    except Exception as erro:
+        print(f"Erro no monitor de faixa: {erro}")
+        state.tocando = False
+    finally:
+        gui.root.after(500, verificar_eventos)
