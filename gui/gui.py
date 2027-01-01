@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import ttk
 #modules
 import functions
+import resources
 
 #logic
 try:
@@ -15,6 +16,14 @@ except pygame.error as erro:
 #root
 root = tk.Tk()
 root.title("MP3Z")
+
+#icon use
+if sys.platform == "win32":
+    try:
+        root.iconbitmap(resources.resource_path("assets/favicon.ico",
+must_exist=True))
+    except (tk.TclError, OSError) as e:
+        print(f"Aviso: favicon.ico não carregado({e}).")
 
 #window and frame configuration
 root.geometry("510x128")
